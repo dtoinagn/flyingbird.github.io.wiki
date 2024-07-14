@@ -19,4 +19,8 @@ This page capture the learnings while I research how to set up CI/CD for Android
 * Can only write tests in Android supported languages (Java, Kotlin)
 
 # Kaspresso
-Kaspresso is a flexible and convenient framework for UI automation. The framework provides a wrapper for Espresso called UI Automator. We believe this framework provides the following advantages:
+Kaspresso is a flexible and convenient framework for UI automation. The framework provides a wrapper for Espresso called UI Automator. We choose this framework because of the following advantages:
+* Good readability of the test code
+* Solution for flaky tests
+* Advanced logging
+* Working with AdbServer.
