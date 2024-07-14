@@ -10,7 +10,6 @@ This page capture the learnings while I research how to set up CI/CD for Android
 * Better performance
 * Supports mocking which allows for better ability to cover a wider array of use-cases and allows you to mock out slow operations (REST API calls, database calls, etc...)
 * Some tests can be run in a simulated environment so instead of having to run tests on an Emulator or Real Android Device, tests can be run on a JVM
-* Good integration with Android development tools
 
 ## Limitations of Espresso
 * Having access to the internals has many advantages, but the risk is that because you have the ability to alter the app, you're changing the app in a way that doesn't accurately represent how users will actually use an app
@@ -24,3 +23,8 @@ Kaspresso is a flexible and convenient framework for UI automation. The framewor
 * Solution for flaky tests
 * Advanced logging
 * Working with AdbServer.
+* Ability to record video and take screenshots
+Kaspresso also has a variety of additional features, such as disabling Wi-Fi and data networks to test the application offline, emulating calls and SMS, and much more. The full list is [here](https://github.com/KasperskyLab/Kaspresso/blob/master/docs/Wiki/Working_with_Android_OS.ru.md).
+
+# Glossary
+* ADB - Android Debug Bridge (adb) is a versatile command-line tool that lets you communicate with a device. The adb command facilitates a variety of device actions, such as installing and debugging apps. Adb provides access to a Unix shell that you can use to run a variety of commands on a device. It is a client-server program that includes three components: A **client**, which sends commands. The client runs on your development machine. A **daemon** (adbd), which runs command on a device. The daemon runs as a background process on each device. A **server**, which manages communication between the client and the daemon. The server runs as a background process on your development machine.
