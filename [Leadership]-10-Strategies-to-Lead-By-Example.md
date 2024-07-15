@@ -49,6 +49,12 @@ To lead by example:
 * Monitor progress on a regular basis and support the team where needed
 Confluence/Jira is perfect for setting targets, measuring progress, and interjecting as needed.
 ## Don't be scared of making a fool of yourself
+The problems that modern organizations solve need creative and adventurous thinking. Sometimes, the ideas may sound silly. Teams need to feel reassured that all their ideas will be welcome without judgment.
+To enable this, be open to sharing ideas openly.
+* Invite people to speak their mind and demonstrate active listening without judging them
+* Encourage the team not to reject ideas straightaway but explore the direction in which they lead
+* Within the team, build guard-rails to avoid reckless decisions
+
 ## Schedule Q&A hours
 ## Spend time in your teams' shoes
 ## Evolve with the times
@@ -64,11 +70,15 @@ Leadership strategies and management styles differ across and within organizatio
 **Emergent leadership**, on the other hand, rises to the position organically and guides teams without relying on formal authority. They are adaptable and more in sync with the team.
 Ethical leadership is about doing the right thing, not just for the bottom line but also for the employees, customers, and society at large.
 Depending on the organization, market situation, and leadership skills, here are some challenges a good leader might encounter and how to overcome them.
+
 ## Lack of a unified vision
 To lead by example, your team needs to see and relate to your own behavior. Without a unified mission and principles, your exemplary actions can go unnoticed.
+
 **Solution**: Document your vision and leadership philosophy. Discuss it with your team members regularly. Encourage them to make decisions based on the principles, values, and beliefs you've set together.
+
 ## Delegation
 Every manager, however experienced, struggles to delegate at some point. Sometimes, they might not have the right person on their team to carry out the task. At other times, they themselves might not be clear about what they need.
+
 **Solution**: 
 * Document in detail the work you need done, expectations, goals, and outcomes. Writing it down creates clarity and serves as a reference.
 * Provide all the resources necessary to get the work done.
