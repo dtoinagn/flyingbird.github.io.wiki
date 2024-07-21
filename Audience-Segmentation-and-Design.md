@@ -50,5 +50,44 @@ While you may love one platform over another, a good marketer should never avoid
 If the current audience segmentation strategy didn't work, you should consider experimenting with another mix - until you figure out the best way of reaching your potential customers. So, make sure to measure data of your existing strategy, then incorporate that information into your next effort.
 5. Don't overdo it:
 Here's an important one - audience segmentation is all about maintaining the right balance. If you create vague groups or narrow your audiences down too much, none of these tips will help. It will stop bring you cash because either irrelevant or very few people will relate to your message. Hence, it's best to provide each member with personalised and exciting content in the first place, and then using audience segmentation as a supportive tool for achieving goals.
-## Final Word
+## Looking Forward
 With policies like General Data Protection Regulation (GDPR) in action, audience segmentation is becoming a more complicated process. Of course, the security and privacy of the audience are important. But the ad industry needs audience targeting information to work efficiently.
+
+# User Profile Store
+Cassandra is used for storing the user profile. 
+
+## Sample Sequence Diagram
+```mermaid
+journey
+	title Me studying for exams
+	section Exam is announced
+		I start studying: 1: Me
+		Make notes: 2: Me
+		Ask friend for help: 3: Me, Friend
+		We study togther: 5: Me, Friend
+	section Exam Day
+		Syllabys is incomplete: 2: Me
+		Give exam: 1: Me, Friend
+	section Result Declared
+		I passed the exam with distinction!: 5: Me
+		Friend barely gets passing marks: 2: Friend
+```
+
+Let's consider how you would potentially model this kind of user profile store in Cassandra:
+```
+CREATE TABLE userspace.user_segments (
+ user_id uuid,
+ segment_id int,
+ attr1 smallint,
+ attr2 smallint,
+ PRIMARY KEY ((user_id, segment_id), user_id)
+)
+```
+When a user is assigned a segment, that association is given a specific time-to-live (TTL) value. As the user profile store is continuously refreshed from DMP data, temporary associations (such as a location change due to travel or a short term interest in something) will expire, while strong associations will have their segment's TTL extended. You would now upsert user_id, segment_id data pairs with a TTL, each pair a distinct row. So, each user has as a map of `{segmentID: [segment-TTL, {attr1, attr2}]}`, for example:
+```
+{ 8457:  [8889, {}],
+  12845: [8889, {}],
+  42199: [8889, {}],
+}
+```
+The map ordering options are `UNORDERED`, `K-ORDERED` and `KV-ORDERED`
