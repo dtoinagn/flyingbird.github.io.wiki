@@ -1,3 +1,5 @@
+DORA Metrics ‐ Indicators of the Performance of a Software Development Team.
+
 Through 6 years of research, the DevOps Research and Assessment team has identified 4 keys metrics that indicate the performance of a software development team:
 * **Deployment Frequency** - How often an organization successfully releases to production
 * **Lead Time for Changes** - The amount of time it takes a commit to get into production
