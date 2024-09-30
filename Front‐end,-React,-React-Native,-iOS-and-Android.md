@@ -1,0 +1,1 @@
+### [Architecture of React Native - helpful for understanding iOS and Android Mobile App programming model](https://dev.to/goodpic/understanding-react-native-architecture-22hh)
