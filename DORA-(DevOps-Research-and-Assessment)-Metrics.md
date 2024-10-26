@@ -13,3 +13,4 @@ At a high level, Development Frequency and Lead Time for Changes measure velocit
  ### Reference
 1. https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance
 2. https://github.com/dora-team/fourkeys
+3. Some of the industry's most commonly tracked incident metrics are MTBF (mean time between failure), MTTR (mean time to recover), MTTF (mean time to failure), and MTTA (mean time to acknowledge)
