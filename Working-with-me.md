@@ -1,6 +1,6 @@
 _Purpose: to ensure alignment, encourage openness, and build trust within your team._
 
-**Working with Me: What to Expect**
+# Working with Me: What to Expect
 
 Hi Team,
 
@@ -36,4 +36,15 @@ I'm here to help clear roadblocks, advocate for resources, and provide mentorshi
 Let's build a positive, productive, and innovative team where we all feel inspired and driven to do our best work.
 
 Thank you for being a part of this journey. I'm excited to see what we'll achieve together.
+
+# My Hiring Philosophy
+Here are three questions that I always ask a candidate, and believe can help assess a candidate’s achievements, approach to problem-solving, and capacity for self-reflection:
+1. What is the accomplishment from your past professional experience that you're most proud of, and why?
+2. Can you walk me through the steps you took to achieve that accomplishment?
+3. If you had the chance to tackle that accomplishment again, is there anything you would do differently?
+
+I will ask three questions to myself:
+1. What will this candidate bring to the team and company's growth in the long run?
+2. Will I regret if the candidate is hired by competitors?
+3. 
  
