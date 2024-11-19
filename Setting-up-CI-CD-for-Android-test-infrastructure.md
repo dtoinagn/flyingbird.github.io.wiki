@@ -34,3 +34,27 @@ GitLab CI is a pipeline tool to run test builds. It need to be integrated with t
 
 * Reference - We use the image jangrewe/gitlab-ci-android because it already contains the Android SDK and other libraries for building Android apps. 
 * Reference - [Setting up CI/CD for Android test infrastructure](https://medium.com/kasperskymedia/setting-up-ci-cd-for-android-test-infrastructure-203d05107896)
+
+
+***
+
+# Technical Foundation - Quality Engineering - Building the technical skills from your background knowledge
+## What do I need to learn to be able to be self-sufficient at Espresso for Android UI testing?
+* Kotlin-essential-training on Linkedin
+* https://kotlinlang.org/docs/reference/basic-syntax.html
+* Espresso basics:
+  - Components:
+  - How to build a test example in Android: https//developer.android.com/training/testing/ui-testing/espresso-testing#build
+* Espresso Robot pattern in Kotlin
+* Screenshot testing - see below
+## Screenshot Testing - How does it work
+**What is Screenshot Testing**: Screenshot testing is the process of validating the visual aspects of an application's user interface (UI). It focuses on validating the **Layout correctness** and **Appearance correctness**. **Layout correctness** is about having each visual element of the UI properly positioned and it does not overlap or hide other visual elements on the screen. And **Appearance correctness** means that the visual elements are of the correct font, color or image.
+
+Screenshot testing framework works mainly on 2 modes: **Recording mode**, where a bitmap of screens are captured at various points of a test and served as the baseline screens; and **Assertion mode**, which is used to compare the current screens against the baseline screens; and during assertion the screen's pixels are compared to the baseline bitmap. Currently we have been heavily relying on manual testing to validate visual aspects of the mobile apps. With more and more partner themes around we need a reliable screenshot testing framework across both iOS and Android platform so that we can run screenshot regression tests in the pipeline automatically every time when introducing a new UI feature or partner theme to save significant amount of manual testing efforts.
+
+**Screenshot Testing Workflow**
+1. Add screenshot tests to feature branch (regular XCUI test with an extra method call to take the screenshot)
+2. Run the screenshot generator Jenkins job
+3. Review and merge automatic pull requests generated to screenshot repository
+4. Update latest baselined version in iOS/Android App repository and push the changes to feature branch
+5. Merge feature branch in develop, and screenshot tests run in pipeline
