@@ -53,8 +53,21 @@ GitLab CI is a pipeline tool to run test builds. It need to be integrated with t
 Screenshot testing framework works mainly on 2 modes: **Recording mode**, where a bitmap of screens are captured at various points of a test and served as the baseline screens; and **Assertion mode**, which is used to compare the current screens against the baseline screens; and during assertion the screen's pixels are compared to the baseline bitmap. Currently we have been heavily relying on manual testing to validate visual aspects of the mobile apps. With more and more partner themes around we need a reliable screenshot testing framework across both iOS and Android platform so that we can run screenshot regression tests in the pipeline automatically every time when introducing a new UI feature or partner theme to save significant amount of manual testing efforts.
 
 **Screenshot Testing Workflow**
-1. Add screenshot tests to feature branch (regular XCUI test with an extra method call to take the screenshot)
-2. Run the screenshot generator Jenkins job
+![IMG_0693](https://github.com/user-attachments/assets/f4fa2ea2-aebf-427d-8daf-8f02d43fa15b)
+1. Add screenshot tests to feature branch (regular Espresso test with an extra method call to take the screenshot). Some tips to write Screenshot tests:
+* Screenshot tests should be the last thing to go into the feature branch
+* No need to add any functional validation steps, which are covered in UI tests
+* Add a check/assert method before taking a screenshot without a miss, to make sure app launched on the right screen
+* Once we write a method to capture final screenshot in that test we do not need any further steps
+* Provide right names for screenshots which follows the camel casing format
+
+2. Run the screenshot generator Jenkins job to create a new base line, automatically generate PR to the screenshot repository.
+
+A Jenkins job with parameter can be used. The parameters can be 1) targetBranch 2) running mode being one of "GenerateAll", "GenerateDiff", "Assertion"
+
 3. Review and merge automatic pull requests generated to screenshot repository
-4. Update latest baselined version in iOS/Android App repository and push the changes to feature branch
+4. Update latest baselined version in  artifactory (iOS/Android App repository). 
+
+Update the latest base line version in both iOS and Android Jenkins projects and push the changes to feature branch so that every time a feature branch gets merged into "develop" screenshot tests would run against latest baseline version in assertion mode.
+
 5. Merge feature branch in develop, and screenshot tests run in pipeline
