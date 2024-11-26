@@ -63,3 +63,109 @@ partition(country='IND');
 load data local inpath '/home/cloudera/country/America' into table partitioned_table
 partition(country='US');
 ```
+
+**Static Insert Partition**: Inserting the data from a non-partitioned table to a partitioned table.
+1. We must create a non-partitioned table to load this data into
+```
+CREATE EXTERNAL TABLE non_partitioned_table (
+ state varchar(255),
+ capital varchar(255),
+ country varchar(255)
+)
+row format delimited fields terminated by ','
+stored as textfile
+location '/user/cloudera/non_partitioned_dir1';
+```
+2. Load the file into this table:
+'''
+LOAD DATA LOCAL INPATH '/home/cloudera/country/countries' into table non_partitioned_table
+'''
+3. Create a partitioned table
+```
+CREATE EXTERNAL TABLE partitioned_table_country(
+ state varchar(255),
+ capital varchar(255),
+ language varchar(255)
+)
+partitioned by (country varchar(100))
+row format delimited fields terminated by ',' stored as textfile
+location '/user/cloudera/partitioned_dir_country1';
+```
+4. Insert from a non-partitioned table into a partitioned table:
+```
+Insert into partitioned_table_country partition(country='IND')
+select state, capital, language
+from non_partitioned_table where country = 'IND'
+```
+### Dynamic Load Partition
+The data will be loaded into a non partitioned table and further inserted into the partitioned table dynamically. The only difference is in static insert, we tell the partition name that the data needs to go, while in dynamic insertion those partitions are automatically created from the query result.
+```
+-- non-partitioned table
+CREATE EXTERNAL TABLE source_country(
+ state varchar(255),
+ capital varchar(255),
+ country varchar(255)
+)
+row format delimited fields terminated by ','
+stored as textfile
+location '/user/cloudera/source_country';
+
+-- Load the files into this location
+LOAD DATA LOCAL INPATH '/home/cloudera/country/countries' INTO TABLE source_country;
+
+-- Create partitioned table:
+CREATE EXTERNAL TABLE target_country (
+ state varchar(255),
+ capital varchar(255),
+ country varchar(255)
+)
+partitioned by (country varchar(100))
+row format delimited fields terminated by ','
+stored as textfile
+location '/user/cloudera/target_country';
+
+-- Insert data from non-partitioned table to partitioned table:
+insert into target_country partition(country)
+select state, capital, language, country
+from source_country;
+```
+### What is the difference between partitioning and bucketing in Hive?
+Refer to this [Tips for optimizing Hive performance](https://github.com/dtoinagn/flyingbird.github.io/wiki/Tips-for-Optimizing-Hive-Performance)
+
+Partitioning is a way of dividing a large table into smaller, more manageable parts based on the values of one ore more columns. The partition key is used to create a directory hierarchy that represents the partitioning scheme, and each partition is stored as a separate directory with its own set of files. Bucketing is a way of dividing data within a partition into more manageable chunks called buckets, based on the hash value of one or more columns.
+
+For example, let's say we have a table with a column named id. Id has values ranging from 1 to 100. We can divide this data into 5 files (buckets) using the concept of bucketing. Data is populated into each file by doing a modulo operation on the id column.
+
+Partitioning is useful when we need to filter data based on the partition key, as Hive can quickly skip over partitions that don't match the filter condition. While bucketing is useful when we need to join or aggregate data on the specific column(s), as it can help reduce the number of data files that need to be scanned.
+
+### Given a table named "country", you are asked to create the table. It has 4 columns, which may be dropped or added. How would you design the table?
+
+Since schema is going to change, you can use AVRO file format to accommodate the schema changes
+```
+CREATE EXTERNAL TABLE country_stg1
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.avro.AvroSerDe'
+STORED AS AVRO
+LOCATION '/user/cloudera/country_stg1'
+TBLPROPERTIES('avro.schema.url'='/user/cloudera/country_stg1')
+```
+### How to execute the Hive commands using a Unix Shell?
+You can place all your commands in a file, e.g. hive.hql and executed it as `hive -f hive.hql`
+### How does MAPJOIN optimize your query?
+* Map join is a Hive feature that is used to speed up Hive queries. It lets a table to be loaded into memory so that a join could be performed within a mapper without using a Map/Reduce step.
+* When map join (hive.auto.convert.join) is enabled, when a table with a size less than 25 MB (hive.mapjoin.smalltable.filesize) is found, the jobs are converted to map-based.
+* When three or more tables are involved in the join condition. Hive can generate three ore more map-side joins with an assumption that all tables are of smaller size and combine these joins into single map-side join if size of n-1 table is less than 10 MB.
+### I have data in a hdfs location. I created a Hive table on top of this location. The table is partitioned. When I query my table, I see no data. What could be the reason?
+When we create a partitioned table, partitions are generated and stored in the Hive metastore. When creating a partitioned table against the existing data, partitions are not automatically registered in the Hive metastore. We need to recover the partitions by running the following command:
+```
+MSCK REPAIR TABLE table_name
+```
+### I have an application that runs every month. It does two things:
+1. It loads the data into hdfs subdirectory by first creating the current month folder and then loading data into that month.
+2. It creates a partition for the Hive table
+
+For the month of June, the application was able to ingest the data into June folder, however it was unable to create the partition on hive. When querying for June partition there is no data. How do I fix it?
+```
+-- Run the following HQL
+ALTER TABLE partitioned_transaction ADD PARTITION(month='June') LOCATION '/user/hive/June';
+```
+
