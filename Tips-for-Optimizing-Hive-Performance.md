@@ -30,3 +30,12 @@ Some tips to improve inner join:
 7. **Tuning Hive Configuration**:
 * Adjust Hive configuration parameters such as memory allocation, parallelism settings, and query execution parameters based on the characteristics of your workload and cluster resources.
 * Monitor query performance and resource utilization to identify bottlenecks and fine-tune configuration settings accordingly.
+1) Vectorization: By default, Hive will process 1 row at a time, i.e. 1 mapper for 1 row. If you enable Vectorization, Hive mapper will process 1024 rows at a time. The disadvantage is that it will occupy a lot of memory
+```
+-- To enable vectorization
+SET hive.vectorized.execution.enable=true;
+```
+2) Hive Parallel execution: If you have queries that are independent of each other, you can make them run in parallel by enabling the Hive parallel execution:
+```
+SET hive.exec.parallel=true;
+```
