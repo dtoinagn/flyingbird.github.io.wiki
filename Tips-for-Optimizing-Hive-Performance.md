@@ -14,10 +14,10 @@ Optimizing Hive queries is crucial for achieving better performance and scalabil
 * Use broadcast joins for joining a small table with a large table, broadcasting the small table to all nodes to avoid data shuffling.
 * Avoid cross joins (cartesian products) as they can result in a significant increase in data volume and degrade performance.
 * Optimize join order and join conditions to minimize the amount of data shuffled during join operations.
-```
-Some tips to improve inner join:
-1. Improve filtering to prevent partition pruning (Partition pruning refers to the mechanism where a query can skip reading the data files corresponding to one or  more partitions). If you can arrange for queries to prune large number of unnecessary partitions from the query execution plan, the queries use fewer resources and are thus proportionally faster and more scalable.
-```
+
+**Some tips to improve inner join**:
+Improve filtering to prevent partition pruning (Partition pruning refers to the mechanism where a query can skip reading the data files corresponding to one or  more partitions). If you can arrange for queries to prune large number of unnecessary partitions from the query execution plan, the queries use fewer resources and are thus proportionally faster and more scalable.
+
 4. **Column Pruning**:
 * Avoid using SELECT * and explicitly specify only the columns needed for the query results.
 * Column pruning reduces the amount of data read from disk and improves query performance.
