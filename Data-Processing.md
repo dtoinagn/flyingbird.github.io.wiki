@@ -16,4 +16,4 @@ Data is the foundation of many modern applications, from fraud detection to real
 * Combines batch and streaming processing to get the best of both worlds
 * Ideal for complex systems that need both historical analysis and real-time insight
 * Common tools: Lambda Architecture, Kappa Architecture
-### Example: A financial service company uses a hybrid system to detect fraud in real-time and generate daily reports
+* Example: A financial service company uses a hybrid system to detect fraud in real-time and generate daily reports
